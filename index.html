@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MAB INVEST — Externalisation comptable et gestion de copropriétés en Tunisie. Votre croissance, notre expertise. BPO nearshore francophone.">
+    <title>MAB INVEST | Votre croissance, notre expertise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;color:#111;background:#fff;overflow-x:hidden;line-height:1.6}
+        :root{
+            --black:#0a0a0a;--white:#fff;--g50:#f9fafb;--g100:#f3f4f6;
+            --g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;
+            --g600:#4b5563;--g700:#374151;--g800:#1f2937;
+            --teal:#0d9488;--teal-dark:#0f766e;--teal-light:#ccfbf1;
+            --ease:cubic-bezier(.22,1,.36,1);
+            --shadow-lg:0 8px 30px rgba(0,0,0,.08);
+        }
+        .container{max-width:1080px;margin:0 auto;padding:0 24px}
+        .pad{padding:90px 0}
+
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(13,148,136,.4)}50%{box-shadow:0 0 0 8px rgba(13,148,136,0)}}
+        .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+
+        /* NAV */
+        .nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:16px 0;transition:all .3s var(--ease)}
+        .nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--g200);padding:10px 0}
+        .nav-inner{display:flex;align-items:center;justify-content:space-between}
+        .logo img{height:40px;width:auto;display:block}
+        .nav-links{display:flex;list-style:none;gap:28px;align-items:center}
+        .nav-links a{text-decoration:none;font-size:13.5px;font-weight:500;color:var(--g600);transition:color .2s}
+        .nav-links a:hover{color:var(--black)}
+        .nav-cta{background:var(--black)!important;color:var(--white)!important;padding:9px 22px!important;border-radius:50px!important;font-weight:600!important;font-size:13px!important}
+        .nav-cta:hover{background:var(--teal)!important}
+        .burger{display:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+        .burger span{display:block;width:20px;height:2px;background:var(--black);border-radius:2px}
+
+        /* HERO */
+        .hero{min-height:100vh;display:flex;align-items:center;background:var(--g50);position:relative;overflow:hidden}
+        .hero-dots{position:absolute;inset:0;background-image:radial-gradient(var(--g200) 1px,transparent 1px);background-size:20px 20px;opacity:.6}
+        .hero-glow{position:absolute;top:20%;right:10%;width:500px;height:500px;background:radial-gradient(circle,rgba(13,148,136,.07),transparent 70%);pointer-events:none}
+        .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:140px 0 100px}
+        .hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;padding:5px 14px;background:rgba(13,148,136,.06);border-radius:50px;border:1px solid rgba(13,148,136,.15)}
+        .hero-tag-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+        .hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;line-height:1.08;letter-spacing:-1.5px;color:var(--black);margin-bottom:18px}
+        .hero h1 .t{color:var(--teal)}
+        .hero-desc{font-size:17px;color:var(--g500);line-height:1.7;max-width:460px;margin-bottom:28px}
+        .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:50px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;text-decoration:none;transition:all .25s var(--ease);cursor:pointer;border:none}
+        .btn-p{background:var(--teal);color:var(--white)}
+        .btn-p:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,148,136,.25)}
+        .btn-o{background:transparent;color:var(--black);border:1.5px solid var(--g200)}
+        .btn-o:hover{border-color:var(--black)}
+        .hero-trust{display:flex;gap:28px;flex-wrap:wrap}
+        .hero-trust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--g500)}
+        .hero-trust-item svg{flex-shrink:0;color:var(--teal)}
+
+        .hero-card{background:var(--white);border:1px solid var(--g200);border-radius:20px;padding:32px;box-shadow:var(--shadow-lg);animation:fadeUp .8s var(--ease) .15s forwards;opacity:0}
+        .hero-card-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+        .hero-card-icon{width:38px;height:38px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center}
+        .hero-card-icon svg{color:var(--white)}
+        .hero-card-head h3{font-size:14.5px;font-weight:700}
+        .hero-card-head span{font-size:11.5px;color:var(--g400)}
+        .hero-metric{display:flex;align-items:baseline;gap:8px;padding:14px 0;border-bottom:1px solid var(--g100)}
+        .hero-metric:last-child{border-bottom:none}
+        .hero-metric-val{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-1px}
+        .hero-metric-val .a{color:var(--teal)}
+        .hero-metric-label{font-size:12.5px;color:var(--g400)}
+
+        /* MARQUEE */
+        .marquee{padding:24px 0;border-bottom:1px solid var(--g100);overflow:hidden;background:var(--white)}
+        .marquee-track{display:flex;animation:marquee 30s linear infinite;width:max-content}
+        .marquee-chip{display:flex;align-items:center;gap:8px;padding:0 24px;font-size:13px;font-weight:500;color:var(--g400);white-space:nowrap}
+        .marquee-chip .dot{width:5px;height:5px;background:var(--teal);border-radius:50%;opacity:.5}
+
+        /* SECTIONS */
+        .eyebrow{font-size:11.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+        .eyebrow::before{content:'';width:16px;height:2px;background:var(--teal)}
+        .heading{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;line-height:1.15;letter-spacing:-.7px;color:var(--black)}
+        .body{font-size:15px;color:var(--g500);line-height:1.7}
+
+        /* VALUE */
+        .value{background:var(--white)}
+        .value-header{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-bottom:50px}
+        .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+        .value-card{padding:26px;background:var(--g50);border:1px solid var(--g100);border-radius:14px;transition:all .25s var(--ease)}
+        .value-card:hover{border-color:var(--teal);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+        .value-card-icon{font-size:24px;margin-bottom:14px}
+        .value-card h4{font-size:14.5px;font-weight:700;color:var(--black);margin-bottom:6px}
+        .value-card p{font-size:13px;color:var(--g500);line-height:1.6}
+
+        /* SERVICES */
+        .services{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+        .services::before{content:'';position:absolute;top:-40%;left:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(13,148,136,.05),transparent 70%)}
+        .services .eyebrow{color:var(--teal-light)}
+        .services .eyebrow::before{background:var(--teal-light)}
+        .services .heading{color:var(--white)}
+        .services .body{color:rgba(255,255,255,.4)}
+        .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border-radius:14px;overflow:hidden;margin-top:40px}
+        .svc{background:var(--black);padding:32px;transition:all .3s var(--ease);position:relative}
+        .svc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .3s}
+        .svc:hover::after{transform:scaleX(1)}
+        .svc:hover{background:rgba(255,255,255,.03)}
+        .svc-num{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1px;margin-bottom:16px}
+        .svc h3{font-size:15.5px;font-weight:700;color:var(--white);margin-bottom:8px}
+        .svc p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.65}
+        .svc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+        .svc-tag{font-size:10.5px;padding:3px 9px;border-radius:50px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.06)}
+
+        /* TOOLS */
+        .tools{background:var(--g50)}
+        .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+        .tool{display:flex;align-items:center;gap:14px;padding:20px;background:var(--white);border:1px solid var(--g200);border-radius:10px;transition:all .25s}
+        .tool:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(13,148,136,.08);transform:translateY(-2px)}
+        .tool-logo{width:52px;height:36px;object-fit:contain;flex-shrink:0;border-radius:3px}
+        .tool h4{font-size:14px;font-weight:600}
+        .tool span{font-size:11.5px;color:var(--g400)}
+
+        /* TUNISIA */
+        .tunisia{background:var(--white)}
+        .tunisia-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+        .tunisia-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+        .tunisia-stat{background:var(--g50);border:1px solid var(--g100);border-radius:10px;padding:18px;text-align:center}
+        .tunisia-stat-val{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--teal);letter-spacing:-1px}
+        .tunisia-stat-label{font-size:11.5px;color:var(--g500);margin-top:3px}
+        .tunisia-card{background:linear-gradient(135deg,var(--teal-dark),var(--teal));border-radius:14px;padding:32px;color:var(--white);position:relative;overflow:hidden}
+        .tunisia-card::before{content:'';position:absolute;top:-30%;right:-30%;width:60%;height:100%;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%)}
+        .tunisia-card h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin-bottom:14px;position:relative}
+        .tunisia-card ul{list-style:none;position:relative}
+        .tunisia-card li{font-size:13.5px;padding:7px 0;padding-left:22px;position:relative;color:rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.08)}
+        .tunisia-card li:last-child{border-bottom:none}
+        .tunisia-card li::before{content:'';position:absolute;left:0;top:14px;width:7px;height:7px;border:2px solid var(--teal-light);border-radius:50%}
+
+        /* CERTS */
+        .certs{background:var(--g50)}
+        .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+        .cert{background:var(--white);border:1px solid var(--g200);border-radius:14px;padding:26px;transition:all .25s}
+        .cert:hover{border-color:var(--teal);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+        .cert-badge{font-size:10.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;padding:3px 10px;background:var(--teal-light);border-radius:50px;display:inline-block}
+        .cert h4{font-size:15px;font-weight:700;margin-bottom:10px}
+        .cert ul{list-style:none}
+        .cert li{font-size:12.5px;color:var(--g500);padding:3px 0 3px 14px;position:relative}
+        .cert li::before{content:'';position:absolute;left:0;top:10px;width:4px;height:4px;background:var(--teal);border-radius:50%}
+
+        /* PROCESS */
+        .process{background:var(--white)}
+        .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+        .process-card{text-align:center;padding:20px 12px;position:relative}
+        .process-card:not(:last-child)::after{content:'';position:absolute;top:40px;right:-8px;width:16px;height:1px;background:var(--g300)}
+        .process-num{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--g100);line-height:1;margin-bottom:12px}
+        .process-card h4{font-size:14.5px;font-weight:700;margin-bottom:5px}
+        .process-card p{font-size:12.5px;color:var(--g500);line-height:1.5}
+
+        /* CONTACT */
+        .contact{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+        .contact::before{content:'';position:absolute;bottom:-40%;left:-20%;width:60%;height:200%;background:radial-gradient(ellipse,rgba(13,148,136,.05),transparent 70%)}
+        .contact .eyebrow{color:var(--teal-light)}
+        .contact .eyebrow::before{background:var(--teal-light)}
+        .contact .heading{color:var(--white)}
+        .contact .body{color:rgba(255,255,255,.4)}
+        .contact-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start;margin-top:40px;position:relative;z-index:2}
+        .contact-form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:32px;backdrop-filter:blur(10px)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .fg{margin-bottom:14px}
+        .fg label{display:block;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.55);margin-bottom:4px}
+        .fg input,.fg textarea,.fg select{width:100%;padding:11px 13px;border:1px solid rgba(255,255,255,.1);border-radius:6px;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--white);background:rgba(255,255,255,.05);transition:all .2s;outline:none}
+        .fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.2)}
+        .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.12)}
+        .fg textarea{resize:vertical;min-height:90px}
+        .fg select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+        .fg select option{background:var(--black);color:var(--white)}
+        .btn-submit{width:100%;padding:13px;background:var(--teal);color:var(--white);border:none;border-radius:6px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .25s}
+        .btn-submit:hover{background:#0ea699;transform:translateY(-1px);box-shadow:0 4px 16px rgba(13,148,136,.3)}
+        .form-note{font-size:10.5px;color:rgba(255,255,255,.25);margin-top:10px;text-align:center}
+
+        /* FOOTER */
+        .footer{background:#060606;padding:36px 0 20px}
+        .footer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.06)}
+        .footer-top img{height:34px}
+        .footer-top p{font-size:13px;color:rgba(255,255,255,.25);margin-top:0}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+        .footer-bottom p{font-size:11.5px;color:rgba(255,255,255,.15)}
+
+        /* RESPONSIVE */
+        @media(max-width:1024px){
+            .hero-inner{grid-template-columns:1fr;text-align:center}
+            .hero-desc{margin:0 auto 28px}
+            .hero-ctas{justify-content:center}
+            .hero-trust{justify-content:center}
+            .hero-card{margin:0 auto;max-width:360px}
+            .value-header{grid-template-columns:1fr}
+            .value-grid{grid-template-columns:repeat(2,1fr)}
+            .svc-grid{grid-template-columns:repeat(2,1fr)}
+            .tools-grid{grid-template-columns:repeat(2,1fr)}
+            .tunisia-grid{grid-template-columns:1fr}
+            .cert-grid{grid-template-columns:1fr 1fr}
+            .process-grid{grid-template-columns:repeat(2,1fr)}
+            .process-card::after{display:none!important}
+            .contact-inner{grid-template-columns:1fr}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none}
+            .burger{display:flex}
+            .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--white);padding:20px;gap:12px;border-bottom:1px solid var(--g200);box-shadow:var(--shadow-lg)}
+            .pad{padding:60px 0}
+            .hero{min-height:auto;padding:100px 0 50px}
+            .hero-inner{padding:0}
+            .value-grid,.svc-grid,.tools-grid,.cert-grid,.process-grid{grid-template-columns:1fr}
+            .form-row{grid-template-columns:1fr}
+            .tunisia-stats{grid-template-columns:1fr 1fr}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#" class="logo"><img src="images/logo-mab-v2.png" alt="MAB INVEST"></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#outils">Outils</a></li>
+            <li><a href="#tunisie">Pourquoi la Tunisie</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#methode">Méthode</a></li>
+            <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+        </ul>
+        <div class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+        <div class="hero-inner">
+            <div style="animation:fadeUp .7s var(--ease) forwards">
+                <div class="hero-tag">
+                    <div class="hero-tag-dot"></div>
+                    BPO Nearshore · Tunisie
+                </div>
+                <h1>Votre croissance.<br>Notre <span class="t">expertise</span>.</h1>
+                <p class="hero-desc">MAB INVEST externalise votre comptabilité et la gestion de vos copropriétés depuis la Tunisie. Des équipes francophones, des processus rodés, des résultats mesurables.</p>
+                <div class="hero-ctas">
+                    <a href="#contact" class="btn btn-p">Demander un devis
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                    </a>
+                    <a href="#services" class="btn btn-o">Nos services</a>
+                </div>
+                <div class="hero-trust">
+                    <div class="hero-trust-item">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        Équipes francophones
+                    </div>
+                    <div class="hero-trust-item">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        Fuseau UTC+1
+                    </div>
+                    <div class="hero-trust-item">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        Conforme RGPD
+                    </div>
+                </div>
+            </div>
+            <div style="animation:fadeUp .7s var(--ease) .2s forwards;opacity:0">
+                <div class="hero-card">
+                    <div class="hero-card-head">
+                        <div class="hero-card-icon">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        </div>
+                        <div><h3>MAB INVEST en chiffres</h3><span>Performance prouvée</span></div>
+                    </div>
+                    <div class="hero-metric"><div class="hero-metric-val">8<span class="a">+</span></div><div class="hero-metric-label">Années d'expertise BPO comptable</div></div>
+                    <div class="hero-metric"><div class="hero-metric-val">400</div><div class="hero-metric-label">Copropriétés gérées</div></div>
+                    <div class="hero-metric"><div class="hero-metric-val">6</div><div class="hero-metric-label">Logiciels maîtrisés</div></div>
+                    <div class="hero-metric"><div class="hero-metric-val">8</div><div class="hero-metric-label">Certifications CEFIM</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+    <div class="marquee-track">
+        <div class="marquee-chip"><span class="dot"></span>Comptabilité</div>
+        <div class="marquee-chip"><span class="dot"></span>Copropriétés</div>
+        <div class="marquee-chip"><span class="dot"></span>Audit</div>
+        <div class="marquee-chip"><span class="dot"></span>Logiciels</div>
+        <div class="marquee-chip"><span class="dot"></span>Reporting</div>
+        <div class="marquee-chip"><span class="dot"></span>BPO Nearshore</div>
+        <div class="marquee-chip"><span class="dot"></span>Belgique · France · Canada</div>
+        <div class="marquee-chip"><span class="dot"></span>Comptabilité</div>
+        <div class="marquee-chip"><span class="dot"></span>Copropriétés</div>
+        <div class="marquee-chip"><span class="dot"></span>Audit</div>
+        <div class="marquee-chip"><span class="dot"></span>Logiciels</div>
+        <div class="marquee-chip"><span class="dot"></span>Reporting</div>
+        <div class="marquee-chip"><span class="dot"></span>BPO Nearshore</div>
+        <div class="marquee-chip"><span class="dot"></span>Belgique · France · Canada</div>
+    </div>
+</div>
+
+<!-- VALUE -->
+<section class="value pad" id="about">
+    <div class="container">
+        <div class="value-header reveal">
+            <div>
+                <div class="eyebrow">Notre valeur</div>
+                <h2 class="heading">Externalisez votre croissance</h2>
+            </div>
+            <div class="body">Votre croissance est limitée par vos ressources humaines. Nous devenons votre département comptable distant, avec des équipes qualifiées, des processus standardisés et un reporting continu.</div>
+        </div>
+        <div class="value-grid">
+            <div class="value-card reveal">
+                <div class="value-card-icon">📈</div>
+                <h4>Scalabilité immédiate</h4>
+                <p>Augmentez votre portefeuille sans les coûts ni les délais d'un recrutement.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-card-icon">💰</div>
+                <h4>Coûts optimisés</h4>
+                <p>Jusqu'à 50% d'économies par rapport à un poste équivalent en Europe.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-card-icon">🔒</div>
+                <h4>Qualité contrôlée</h4>
+                <p>Processus standardisés, audit continu et conformité RGPD garantie.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-card-icon"></div>
+                <h4>Focus stratégique</h4>
+                <p>Vos équipes se consacrent au cœur de métier, nous gérons l'opérationnel.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services pad" id="services">
+    <div class="container">
+        <div class="reveal" style="max-width:460px">
+            <div class="eyebrow">Services</div>
+            <h2 class="heading">Tout l'essentiel comptable, externalisé</h2>
+            <p class="body">Une offre complète pour absorber votre charge opérationnelle et libérer votre croissance.</p>
+        </div>
+        <div class="svc-grid">
+            <div class="svc reveal">
+                <div class="svc-num">01</div>
+                <h3>Comptabilité des copropriétés</h3>
+                <p>Gestion comptable complète : appels de fonds, mutations, clôtures, AG, relations copropriétaires.</p>
+                <div class="svc-tags"><span class="svc-tag">Appels de fonds</span><span class="svc-tag">Clôtures</span><span class="svc-tag">AG</span></div>
+            </div>
+            <div class="svc reveal">
+                <div class="svc-num">02</div>
+                <h3>Supervision comptable</h3>
+                <p>Saisie, lettrage, rapprochements, clôtures et déclarations fiscales pour vos dossiers clients.</p>
+                <div class="svc-tags"><span class="svc-tag">Saisie</span><span class="svc-tag">Lettrage</span><span class="svc-tag">TVA/IS</span></div>
+            </div>
+            <div class="svc reveal">
+                <div class="svc-num">03</div>
+                <h3>Audit & conformité</h3>
+                <p>Revue des pratiques comptables, mise en conformité, contrôle interne et respect des normes.</p>
+                <div class="svc-tags"><span class="svc-tag">Audit</span><span class="svc-tag">Normes</span><span class="svc-tag">RGPD</span></div>
+            </div>
+            <div class="svc reveal">
+                <div class="svc-num">04</div>
+                <h3>Conseil & migration logiciels</h3>
+                <p>Recommandation, migration et déploiement de logiciels comptables adaptés à votre activité.</p>
+                <div class="svc-tags"><span class="svc-tag">Sage</span><span class="svc-tag">Winbooks</span><span class="svc-tag">Odoo</span></div>
+            </div>
+            <div class="svc reveal">
+                <div class="svc-num">05</div>
+                <h3>Reporting & pilotage</h3>
+                <p>Tableaux de bord et indicateurs de performance pour un pilotage financier en temps réel.</p>
+                <div class="svc-tags"><span class="svc-tag">KPIs</span><span class="svc-tag">Dashboards</span><span class="svc-tag">Reporting</span></div>
+            </div>
+            <div class="svc reveal">
+                <div class="svc-num">06</div>
+                <h3>Formation & transfert</h3>
+                <p>Montée en compétences de vos équipes, procédures internes et autonomisation progressive.</p>
+                <div class="svc-tags"><span class="svc-tag">Formation</span><span class="svc-tag">Procédures</span><span class="svc-tag">Transfert</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools pad" id="outils">
+    <div class="container">
+        <div class="reveal" style="max-width:460px">
+            <div class="eyebrow">Outils</div>
+            <h2 class="heading">Nous maîtrisons vos environnements</h2>
+            <p class="body">Intégration fluide sur les principaux logiciels du marché — aucune disruption de votre activité.</p>
+        </div>
+        <div class="tools-grid">
+            <div class="tool reveal">
+                <img src="images/sage-accounting-software-logo-1.png" alt="Sage" class="tool-logo">
+                <div><h4>Sage</h4><span>Comptabilité</span></div>
+            </div>
+            <div class="tool reveal">
+                <img src="images/winbooks-logo-accounting-software-1.png" alt="Winbooks" class="tool-logo">
+                <div><h4>Winbooks</h4><span>Compta & fiscalité</span></div>
+            </div>
+            <div class="tool reveal">
+                <img src="images/optipro-erp-logo-1.png" alt="Optipro" class="tool-logo">
+                <div><h4>Optipro</h4><span>ERP — Orisha</span></div>
+            </div>
+            <div class="tool reveal">
+                <img src="images/syndicassist-software-logo-copropri-t-1.jpg" alt="SyndicAssist" class="tool-logo">
+                <div><h4>SyndicAssist</h4><span>Copropriété</span></div>
+            </div>
+            <div class="tool reveal">
+                <img src="images/sogis-immobilier-logiciel-logo-1.jpg" alt="Sogis" class="tool-logo">
+                <div><h4>Sogis</h4><span>Gestion immobilière</span></div>
+            </div>
+            <div class="tool reveal">
+                <img src="images/trinergy-software-logo-1.webp" alt="Trinergy" class="tool-logo">
+                <div><h4>Trinergy</h4><span>Module Odoo</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TUNISIA -->
+<section class="tunisia pad" id="tunisie">
+    <div class="container">
+        <div class="tunisia-grid">
+            <div class="reveal">
+                <div class="eyebrow">Destination Tunisie</div>
+                <h2 class="heading">Le nearshore qui fonctionne</h2>
+                <p class="body" style="margin-bottom:12px">La Tunisie est la destination BPO naturelle pour les entreprises francophones : francophonie native, coûts compétitifs, talents formés, même fuseau horaire.</p>
+                <div class="tunisia-stats">
+                    <div class="tunisia-stat"><div class="tunisia-stat-val">50%</div><div class="tunisia-stat-label">Économies vs. Europe</div></div>
+                    <div class="tunisia-stat"><div class="tunisia-stat-val">2h</div><div class="tunisia-stat-label">De vol de Paris/Bruxelles</div></div>
+                    <div class="tunisia-stat"><div class="tunisia-stat-val">UTC+1</div><div class="tunisia-stat-label">Même fuseau horaire</div></div>
+                    <div class="tunisia-stat"><div class="tunisia-stat-val">50%+</div><div class="tunisia-stat-label">Population francophone</div></div>
+                </div>
+            </div>
+            <div class="tunisia-visual reveal">
+                <div class="tunisia-card">
+                    <h3>Les avantages MAB INVEST</h3>
+                    <ul>
+                        <li>Talents diplômés en finance et comptabilité</li>
+                        <li>Équipes stables et engagées</li>
+                        <li>Processus standardisés, reporting continu</li>
+                        <li>Proximité culturelle avec l'Europe</li>
+                        <li>Infrastructure numérique fiable</li>
+                        <li>Conformité RGPD et sécurité des données</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs pad" id="expertise">
+    <div class="container">
+        <div class="reveal" style="max-width:460px">
+            <div class="eyebrow">Expertise</div>
+            <h2 class="heading">Certifications & formation continue</h2>
+            <p class="body">8 certifications CEFIM (agréé IPI) en copropriété, droit immobilier et management.</p>
+        </div>
+        <div class="cert-grid">
+            <div class="cert reveal">
+                <div class="cert-badge">Copropriété</div>
+                <h4>Gestion de syndic</h4>
+                <ul>
+                    <li>Organisation du métier de syndic</li>
+                    <li>Comptabilité des copropriétés</li>
+                    <li>Contentieux</li>
+                    <li>Responsabilité des syndics</li>
+                </ul>
+            </div>
+            <div class="cert reveal">
+                <div class="cert-badge">Juridique</div>
+                <h4>Droit immobilier</h4>
+                <ul>
+                    <li>Vices cachés & apparents</li>
+                    <li>Ventes immobilières</li>
+                    <li>RGPD & syndics</li>
+                    <li>Protection des données</li>
+                </ul>
+            </div>
+            <div class="cert reveal">
+                <div class="cert-badge">Management</div>
+                <h4>Performance</h4>
+                <ul>
+                    <li>Gestion du stress</li>
+                    <li>Équilibre professionnel</li>
+                    <li>Efficacité opérationnelle</li>
+                    <li>Optimisation des processus</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process pad" id="methode">
+    <div class="container">
+        <div class="reveal" style="max-width:460px">
+            <div class="eyebrow">Méthode</div>
+            <h2 class="heading">Simple, progressif, sans risque</h2>
+            <p class="body">Intégrez notre équipe en 4 étapes. Vous gardez le contrôle à chaque phase.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-card reveal"><div class="process-num">01</div><h4>Diagnostic</h4><p>Échange sur vos défis et objectifs de croissance.</p></div>
+            <div class="process-card reveal"><div class="process-num">02</div><h4>Pilote</h4><p>Périmètre limité, durée définie, objectifs clairs.</p></div>
+            <div class="process-card reveal"><div class="process-num">03</div><h4>Déploiement</h4><p>Montée en charge et intégration à vos outils.</p></div>
+            <div class="process-card reveal"><div class="process-num">04</div><h4>Régime</h4><p>Reporting continu et amélioration permanente.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact pad" id="contact">
+    <div class="container">
+        <div class="contact-inner">
+            <div class="reveal">
+                <div class="eyebrow">Contact</div>
+                <h2 class="heading">Parlons de votre croissance</h2>
+                <p class="body" style="margin-bottom:24px">Remplissez ce formulaire pour un échange gratuit et sans engagement. Nous étudions vos besoins et vous proposons une solution sur mesure.</p>
+                <p style="font-size:12.5px;color:rgba(255,255,255,.2);line-height:1.6">✉ Réponse sous 24h ouvrables<br>🔒 Données protégées — conformité RGPD</p>
+            </div>
+            <div class="reveal">
+                <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="fg"><label>Nom complet *</label><input type="text" placeholder="Votre nom" required></div>
+                        <div class="fg"><label>Entreprise *</label><input type="text" placeholder="Nom de la société" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="fg"><label>Email professionnel *</label><input type="email" placeholder="votre@email.com" required></div>
+                        <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+32 / +33 / +1..."></div>
+                    </div>
+                    <div class="fg">
+                        <label>Service souhaité *</label>
+                        <select required>
+                            <option value="" disabled selected>Choisir un service...</option>
+                            <option>Comptabilité des copropriétés</option>
+                            <option>Supervision comptable</option>
+                            <option>Audit & conformité</option>
+                            <option>Conseil & migration logiciels</option>
+                            <option>Reporting & pilotage</option>
+                            <option>Formation & transfert</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Volume de dossiers</label>
+                        <input type="text" placeholder="Ex: 50 dossiers, 100 copropriétés...">
+                    </div>
+                    <div class="fg">
+                        <label>Votre message *</label>
+                        <textarea placeholder="Décrivez vos besoins, vos outils actuels, vos objectifs..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+                    <p class="form-note">🔒 Vos données sont protégées. Conformité RGPD.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <img src="images/logo-mab-v2.png" alt="MAB INVEST">
+            <p style="font-size:13px;color:rgba(255,255,255,.2);margin:0">Externalisation comptable & gestion de copropriétés — Tunisie</p>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MAB INVEST — Tous droits réservés</p>
+            <p style="font-size:11px;color:rgba(255,255,255,.12)">Conformité RGPD · Protection des données</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(e=>e.forEach(el=>el.isIntersecting&&el.target.classList.add('visible')),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('navLinks').classList.remove('open')}}));
+function handleSubmit(e){
+    e.preventDefault();
+    const btn=e.target.querySelector('.btn-submit');
+    btn.textContent='✓ Demande envoyée !';
+    btn.style.background='#059669';
+    btn.disabled=true;
+    setTimeout(()=>{btn.textContent='Envoyer ma demande →';btn.style.background='';btn.disabled=false;e.target.reset()},3000);
+}
+</script>
+</body>
+</html>
